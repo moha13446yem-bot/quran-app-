@@ -19,7 +19,7 @@ jobs:
           cp lib/main.dart /tmp/main.dart
           flutter create --project-name quran_app --platforms=android .
           cp /tmp/main.dart lib/main.dart
-          flutter pub add just_audio
+          flutter pub add just_audio http path_provider
           sed -i 's/android:label="quran_app"/android:label="مختارات قرآنية"/' android/app/src/main/AndroidManifest.xml
           sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><application|' android/app/src/main/AndroidManifest.xml
       - name: Build
